@@ -3,6 +3,7 @@ package com.k2boot.commons.lang3;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Locale;
@@ -93,6 +94,7 @@ class StringUtilsTest {
    * 支持同时添加多个后缀，只要缺少任何一个后缀就会添加。
    */
   @Test
+  @Deprecated
   void testAppendIfMissing() {
     // 缺少后缀，需要添加
     assertEquals("filename.txt", StringUtils.appendIfMissing("filename", ".txt", ".md"));
@@ -102,13 +104,14 @@ class StringUtilsTest {
 
     // 测试 null
     assertNull(StringUtils.appendIfMissing(null, ".txt"));
-    assertEquals("filename", StringUtils.appendIfMissing("filename", (String) null));
+    assertEquals("filename", StringUtils.appendIfMissing("filename", null));
   }
 
   /**
    * 如果字符串没有以指定后缀结尾，则添加该后缀（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testAppendIfMissingIgnoreCase() {
     // 后缀存在但大小写不同，不需要添加
     assertEquals("filename.TXT", StringUtils.appendIfMissingIgnoreCase("filename.TXT", ".txt"));
@@ -145,6 +148,7 @@ class StringUtilsTest {
    * 从字符串末尾移除指定分隔符（如果存在）。
    */
   @Test
+  @Deprecated
   void testChomp_withSeparator() {
     // 测试移除指定分隔符
     assertEquals("Hello World", StringUtils.chomp("Hello World---", "---"));
@@ -376,6 +380,7 @@ class StringUtilsTest {
    * 检查字符串是否包含指定的子字符串（区分大小写）。
    */
   @Test
+  @Deprecated
   void testContains() {
     // 测试包含
     assertTrue(StringUtils.contains("Hello World", "World"));
@@ -393,6 +398,7 @@ class StringUtilsTest {
    * 检查字符串是否包含指定的子字符串（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testContainsIgnoreCase() {
     // 测试包含（忽略大小写）
     assertTrue(StringUtils.containsIgnoreCase("Hello World", "world"));
@@ -502,6 +508,7 @@ class StringUtilsTest {
    * 检查字符串是否以指定后缀结尾（区分大小写）。
    */
   @Test
+  @Deprecated
   void testEndsWith() {
     // 测试以指定后缀结尾
     assertTrue(StringUtils.endsWith("Hello World", "World"));
@@ -520,6 +527,7 @@ class StringUtilsTest {
    * 检查字符串是否以指定后缀结尾（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testEndsWithIgnoreCase() {
     // 测试以指定后缀结尾（忽略大小写）
     assertTrue(StringUtils.endsWithIgnoreCase("Hello World", "world"));
@@ -537,6 +545,7 @@ class StringUtilsTest {
    * 比较两个字符串是否相等（处理 null 情况）。
    */
   @Test
+  @Deprecated
   void testEquals() {
     // 测试相等
     assertTrue(StringUtils.equals("Hello", "Hello"));
@@ -553,6 +562,7 @@ class StringUtilsTest {
    * 比较两个字符串是否相等（忽略大小写，处理 null 情况）。
    */
   @Test
+  @Deprecated
   void testEqualsIgnoreCase() {
     // 测试相等（忽略大小写）
     assertTrue(StringUtils.equalsIgnoreCase("Hello", "hello"));
@@ -660,6 +670,7 @@ class StringUtilsTest {
    * 比较两个字符串，null 小于非 null，按照字典顺序比较。
    */
   @Test
+  @Deprecated
   void testCompare() {
     // 正常比较
     assertTrue(StringUtils.compare("abc", "abd") < 0);
@@ -686,6 +697,7 @@ class StringUtilsTest {
    * 忽略大小写比较两个字符串。
    */
   @Test
+  @Deprecated
   void testCompareIgnoreCase() {
     assertTrue(StringUtils.compareIgnoreCase("abc", "ABD") < 0);
     assertEquals(0, StringUtils.compareIgnoreCase("ABC", "abc"));
@@ -697,7 +709,7 @@ class StringUtilsTest {
   @Test
   void testCompareIgnoreCase_withNullPolicy() {
     assertEquals(0, StringUtils.compareIgnoreCase(null, null, true));
-    assertTrue(StringUtils.compareIgnoreCase("ABC", "abc", true) == 0);
+    assertEquals(0, StringUtils.compareIgnoreCase("ABC", "abc", true));
   }
 
   /**
@@ -715,9 +727,9 @@ class StringUtilsTest {
    */
   @Test
   void testContainsAny_chars() {
-    assertTrue(StringUtils.containsAny("abcdef", new char[]{'a', 'x'}));
+    assertTrue(StringUtils.containsAny("abcdef", 'a', 'x'));
     assertTrue(StringUtils.containsAny("abcdef", "ax"));
-    assertFalse(StringUtils.containsAny("abcdef", new char[]{'x', 'y'}));
+    assertFalse(StringUtils.containsAny("abcdef", 'x', 'y'));
   }
 
   /**
@@ -733,6 +745,7 @@ class StringUtilsTest {
    * 检查字符串是否包含任意一个指定的子字符串。
    */
   @Test
+  @Deprecated
   void testContainsAny_strings() {
     assertTrue(StringUtils.containsAny("Hello world", "abc", "world", "def"));
     assertFalse(StringUtils.containsAny("Hello world", "abc", "def", "ghi"));
@@ -742,6 +755,7 @@ class StringUtilsTest {
    * 忽略大小写检查字符串是否包含任意一个指定子字符串。
    */
   @Test
+  @Deprecated
   void testContainsAnyIgnoreCase() {
     assertTrue(StringUtils.containsAnyIgnoreCase("Hello world", "ABC", "WORLD"));
     assertFalse(StringUtils.containsAnyIgnoreCase("Hello world", "ABC", "DEF"));
@@ -752,8 +766,8 @@ class StringUtilsTest {
    */
   @Test
   void testContainsNone_chars() {
-    assertTrue(StringUtils.containsNone("abcdef", new char[]{'x', 'y'}));
-    assertFalse(StringUtils.containsNone("abcdef", new char[]{'a', 'y'}));
+    assertTrue(StringUtils.containsNone("abcdef", 'x', 'y'));
+    assertFalse(StringUtils.containsNone("abcdef", 'a', 'y'));
   }
 
   /**
@@ -770,8 +784,8 @@ class StringUtilsTest {
    */
   @Test
   void testContainsOnly_chars() {
-    assertTrue(StringUtils.containsOnly("abac", new char[]{'a', 'b', 'c'}));
-    assertFalse(StringUtils.containsOnly("abacd", new char[]{'a', 'b', 'c'}));
+    assertTrue(StringUtils.containsOnly("abac", 'a', 'b', 'c'));
+    assertFalse(StringUtils.containsOnly("abacd", 'a', 'b', 'c'));
   }
 
   /**
@@ -798,6 +812,7 @@ class StringUtilsTest {
    * 如果字符串为 null 或者空，则返回默认字符串。
    */
   @Test
+  @Deprecated
   void testDefaultString_withDefault() {
     // 测试 null 返回默认
     assertEquals("default", StringUtils.defaultString(null, "default"));
@@ -810,6 +825,7 @@ class StringUtilsTest {
    * 检查字符串是否以任意一个指定后缀结尾。
    */
   @Test
+  @Deprecated
   void testEndsWithAny() {
     assertTrue(StringUtils.endsWithAny("filename.txt", ".txt", ".md", ".java"));
     assertFalse(StringUtils.endsWithAny("filename.txt", ".md", ".java"));
@@ -819,6 +835,7 @@ class StringUtilsTest {
    * 检查字符串是否等于任意一个指定字符串。
    */
   @Test
+  @Deprecated
   void testEqualsAny() {
     assertTrue(StringUtils.equalsAny("abc", "def", "abc", "ghi"));
     assertFalse(StringUtils.equalsAny("abc", "def", "ghi", "jkl"));
@@ -828,6 +845,7 @@ class StringUtilsTest {
    * 忽略大小写检查字符串是否等于任意一个指定字符串。
    */
   @Test
+  @Deprecated
   void testEqualsAnyIgnoreCase() {
     assertTrue(StringUtils.equalsAnyIgnoreCase("ABC", "def", "abc", "ghi"));
     assertFalse(StringUtils.equalsAnyIgnoreCase("ABC", "def", "ghi"));
@@ -866,7 +884,7 @@ class StringUtilsTest {
    */
   @Test
   void testGetBytes_charsetName() throws java.io.UnsupportedEncodingException {
-    assertArrayEquals("abc".getBytes("UTF-8"), StringUtils.getBytes("abc", "UTF-8"));
+    assertArrayEquals("abc".getBytes(StandardCharsets.UTF_8), StringUtils.getBytes("abc", "UTF-8"));
   }
 
   /**
@@ -891,6 +909,7 @@ class StringUtilsTest {
    * 计算两个字符串的 Jaro-Winkler 相似度距离。
    */
   @Test
+  @Deprecated
   void testGetJaroWinklerDistance() {
     assertTrue(StringUtils.getJaroWinklerDistance("ABC", "ABD") > 0.8);
     assertTrue(StringUtils.getJaroWinklerDistance("ABC", "XYZ") < 0.5);
@@ -900,6 +919,7 @@ class StringUtilsTest {
    * 计算两个字符串的 Levenshtein 编辑距离。
    */
   @Test
+  @Deprecated
   void testGetLevenshteinDistance() {
     assertEquals(1, StringUtils.getLevenshteinDistance("abc", "abd"));
     assertEquals(3, StringUtils.getLevenshteinDistance("abc", "def"));
@@ -909,6 +929,7 @@ class StringUtilsTest {
    * 计算带阈值的 Levenshtein 编辑距离。
    */
   @Test
+  @Deprecated
   void testGetLevenshteinDistance_withThreshold() {
     assertEquals(1, StringUtils.getLevenshteinDistance("abc", "abd", 2));
     assertEquals(-1, StringUtils.getLevenshteinDistance("abcdefgh", "ijklmnop", 3));
@@ -918,6 +939,7 @@ class StringUtilsTest {
    * 查找子字符串在父字符串中第一次出现的索引。
    */
   @Test
+  @Deprecated
   void testIndexOf() {
     assertEquals(0, StringUtils.indexOf("abcabc", "abc"));
     assertEquals(3, StringUtils.indexOf("abcabcabc", "abc", 1));
@@ -929,6 +951,7 @@ class StringUtilsTest {
    * 从指定位置开始查找子字符串第一次出现的索引。
    */
   @Test
+  @Deprecated
   void testIndexOf_withStart() {
     assertEquals(3, StringUtils.indexOf("abcabc", "abc", 1));
   }
@@ -954,7 +977,7 @@ class StringUtilsTest {
    */
   @Test
   void testIndexOfAny_chars() {
-    assertEquals(1, StringUtils.indexOfAny("abcde", new char[]{'b', 'c'}));
+    assertEquals(1, StringUtils.indexOfAny("abcde", 'b', 'c'));
   }
 
   /**
@@ -963,9 +986,9 @@ class StringUtilsTest {
   @Test
   void testIndexOfAny_charsWithStart() {
     // 从位置 2 开始查找，第一个匹配是 c 在位置 2
-    assertEquals(2, StringUtils.indexOfAny("abcde", 2, new char[]{'b', 'c'}));
+    assertEquals(2, StringUtils.indexOfAny("abcde", 2, 'b', 'c'));
     // 从位置 3 开始查找，找不到 b/c 返回 -1
-    assertEquals(-1, StringUtils.indexOfAny("abcde", 3, new char[]{'b', 'c'}));
+    assertEquals(-1, StringUtils.indexOfAny("abcde", 3, 'b', 'c'));
   }
 
   /**
@@ -989,7 +1012,7 @@ class StringUtilsTest {
    */
   @Test
   void testIndexOfAnyBut_chars() {
-    assertEquals(3, StringUtils.indexOfAnyBut("aaabbb", new char[]{'a'}));
+    assertEquals(3, StringUtils.indexOfAnyBut("aaabbb", 'a'));
   }
 
   /**
@@ -1022,6 +1045,7 @@ class StringUtilsTest {
    * 忽略大小写查找子字符串第一次出现的索引。
    */
   @Test
+  @Deprecated
   void testIndexOfIgnoreCase() {
     // ABCabc 本身就包含 ABCabc：忽略大小写从位置 0 开始匹配 abc，难道不匹配吗？不对，ABC 忽略大小写也是 abc！
     assertEquals(0, StringUtils.indexOfIgnoreCase("ABCabc", "abc"));
@@ -1031,6 +1055,7 @@ class StringUtilsTest {
    * 从指定位置开始忽略大小写查找子字符串第一次出现的索引。
    */
   @Test
+  @Deprecated
   void testIndexOfIgnoreCase_withStart() {
     assertEquals(3, StringUtils.indexOfIgnoreCase("ABCabc", "abc", 1));
   }
@@ -1412,6 +1437,7 @@ class StringUtilsTest {
    * 如果指定前缀不存在，在开头添加前缀。
    */
   @Test
+  @Deprecated
   void testPrependIfMissing() {
     assertEquals("/prefix/string", StringUtils.prependIfMissing("string", "/prefix/"));
     assertEquals("/prefix/string", StringUtils.prependIfMissing("/prefix/string", "/prefix/"));
@@ -1421,6 +1447,7 @@ class StringUtilsTest {
    * 如果指定前缀不存在，在开头添加前缀（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testPrependIfMissingIgnoreCase() {
     // 我们按原样添加前缀，不会改变已有字符串的大小写
     assertEquals("/PREFIX/string", StringUtils.prependIfMissingIgnoreCase("string", "/PREFIX/"));
@@ -1549,6 +1576,7 @@ class StringUtilsTest {
    * 检查字符串是否以指定前缀开头。
    */
   @Test
+  @Deprecated
   void testStartsWith() {
     assertTrue(StringUtils.startsWith("Hello World", "Hello"));
     assertFalse(StringUtils.startsWith("Hello World", "hello"));
@@ -1558,6 +1586,7 @@ class StringUtilsTest {
    * 检查字符串是否以任意一个指定前缀开头。
    */
   @Test
+  @Deprecated
   void testStartsWithAny() {
     assertTrue(StringUtils.startsWithAny("Hello World", "abc", "Hello", "xyz"));
   }
@@ -1566,6 +1595,7 @@ class StringUtilsTest {
    * 检查字符串是否以指定前缀开头（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testStartsWithIgnoreCase() {
     assertTrue(StringUtils.startsWithIgnoreCase("Hello World", "hello"));
   }
@@ -1582,6 +1612,7 @@ class StringUtilsTest {
    * 移除指定字符串的结尾部分。
    */
   @Test
+  @Deprecated
   void testRemoveEnd() {
     assertEquals("Hello", StringUtils.removeEnd("HelloWorld", "World"));
   }
@@ -1590,6 +1621,7 @@ class StringUtilsTest {
    * 移除指定字符串的结尾部分（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testRemoveEndIgnoreCase() {
     assertEquals("Hello", StringUtils.removeEndIgnoreCase("HelloWORLD", "world"));
   }
@@ -1598,6 +1630,7 @@ class StringUtilsTest {
    * 移除第一次出现匹配正则的部分。
    */
   @Test
+  @Deprecated
   void testRemoveFirst() {
     assertEquals("foo", StringUtils.removeFirst("abcfoo", "abc"));
   }
@@ -1606,6 +1639,7 @@ class StringUtilsTest {
    * 忽略大小写移除所有指定字符串。
    */
   @Test
+  @Deprecated
   void testRemoveIgnoreCase() {
     assertEquals("a", StringUtils.removeIgnoreCase("aBcBc", "bc"));
   }
@@ -1614,6 +1648,7 @@ class StringUtilsTest {
    * 移除所有匹配正则表达式的部分。
    */
   @Test
+  @Deprecated
   void testRemovePattern() {
     assertEquals("abc", StringUtils.removePattern("a1b2c", "\\d"));
   }
@@ -1630,6 +1665,7 @@ class StringUtilsTest {
    * 移除开头的指定字符串。
    */
   @Test
+  @Deprecated
   void testRemoveStart_string() {
     assertEquals("World", StringUtils.removeStart("HelloWorld", "Hello"));
   }
@@ -1638,6 +1674,7 @@ class StringUtilsTest {
    * 移除开头的指定字符串（忽略大小写）。
    */
   @Test
+  @Deprecated
   void testRemoveStartIgnoreCase() {
     assertEquals("World", StringUtils.removeStartIgnoreCase("HELLOWorld", "hello"));
   }
@@ -1670,6 +1707,7 @@ class StringUtilsTest {
    * 替换所有匹配的字符串。
    */
   @Test
+  @Deprecated
   void testReplace() {
     assertEquals("aXXc", StringUtils.replace("abc", "b", "XX"));
   }
@@ -1678,6 +1716,7 @@ class StringUtilsTest {
    * 替换最多 max 次匹配的字符串。
    */
   @Test
+  @Deprecated
   void testReplace_max() {
     assertEquals("aXXcb", StringUtils.replace("abcb", "b", "XX", 1));
   }
@@ -1686,6 +1725,7 @@ class StringUtilsTest {
    * 替换所有匹配正则表达式的内容。
    */
   @Test
+  @Deprecated
   void testReplaceAll() {
     assertEquals("abc", StringUtils.replaceAll("a1b2c", "\\d", ""));
   }
@@ -1731,6 +1771,7 @@ class StringUtilsTest {
    * 替换第一个匹配正则的内容。
    */
   @Test
+  @Deprecated
   void testReplaceFirst() {
     assertEquals("Xbc", StringUtils.replaceFirst("abc", "a", "X"));
   }
@@ -1739,6 +1780,7 @@ class StringUtilsTest {
    * 忽略大小写替换所有匹配内容。
    */
   @Test
+  @Deprecated
   void testReplaceIgnoreCase() {
     assertEquals("XyXy", StringUtils.replaceIgnoreCase("Abab", "ab", "Xy"));
   }
@@ -1747,6 +1789,7 @@ class StringUtilsTest {
    * 忽略大小写替换最多 max 次。
    */
   @Test
+  @Deprecated
   void testReplaceIgnoreCase_max() {
     assertEquals("Xyab", StringUtils.replaceIgnoreCase("Abab", "ab", "Xy", 1));
   }
@@ -1755,6 +1798,7 @@ class StringUtilsTest {
    * 只替换一次。
    */
   @Test
+  @Deprecated
   void testReplaceOnce() {
     assertEquals("aXb", StringUtils.replaceOnce("abb", "b", "X"));
   }
@@ -1763,6 +1807,7 @@ class StringUtilsTest {
    * 忽略大小写只替换一次。
    */
   @Test
+  @Deprecated
   void testReplaceOnceIgnoreCase() {
     assertEquals("Xy b", StringUtils.replaceOnceIgnoreCase("ab b", "AB", "Xy"));
   }
@@ -1771,6 +1816,7 @@ class StringUtilsTest {
    * 根据正则替换。
    */
   @Test
+  @Deprecated
   void testReplacePattern() {
     assertEquals("axc", StringUtils.replacePattern("a123c", "\\d+", "x"));
   }
